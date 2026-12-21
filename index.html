@@ -163,11 +163,14 @@ svg{display:block;overflow:visible}
 .cierre .prado{width:100%;height:190px}
 .cierre .cielo{position:relative;background:var(--noche);margin-top:-1px;padding:34px 28px 0;overflow:hidden}
 .cierre .estrellas{position:absolute;inset:0;width:100%;height:100%}
+.farol{animation:flota var(--d,10s) ease-in-out infinite alternate;animation-delay:var(--r,0s)}
+@keyframes flota{from{transform:translate(-6px,16px)}to{transform:translate(6px,-16px)}}
 .cierre .recuerda{position:relative;font:700 25px/1.2 var(--titulo);color:var(--oro-claro)}
 .cierre .corazon-texto{position:relative;font:400 clamp(36px,10.4vw,60px)/1.2 var(--mano);margin:22px auto 0;max-width:11.5em}
 .cierre .corazon-texto.menor{font-size:clamp(25px,6.8vw,38px);margin-top:8px}
 .cierre .despedida{position:relative;font-size:20px;line-height:1.45;max-width:17em;margin:24px auto 0}
-.cierre .firma{position:relative;font:400 clamp(27px,7vw,36px)/1.2 var(--mano);margin-top:34px;color:var(--oro-claro)}
+.cierre .felicidades{position:relative;font:700 clamp(27px,7.4vw,40px)/1.15 var(--titulo);margin-top:34px;color:var(--oro-claro)}
+.cierre .firma{position:relative;font:400 clamp(22px,5.6vw,29px)/1.2 var(--mano);margin-top:12px;color:var(--oro-claro)}
 .otra{position:relative;margin-top:34px;min-height:44px;padding:0 16px;font-size:17px;color:#DCCBF3;text-decoration:underline;text-decoration-color:#dccbf380;text-underline-offset:5px}
 .otra:focus-visible{outline-color:var(--oro-claro)}
 #jardin{position:relative;width:100%;height:auto;margin-top:6px;pointer-events:none}
@@ -244,6 +247,7 @@ svg{display:block;overflow:visible}
       <p class="corazon-texto" data-texto="deCorazon"></p>
       <p class="corazon-texto menor" data-texto="deCorazon2"></p>
       <p class="despedida" data-texto="despedida"></p>
+      <p class="felicidades" data-texto="felicidades"></p>
       <p class="firma"><span data-texto="firma"></span> <svg class="corazon" viewBox="-12 -12 24 22" role="img" aria-label="corazón blanco"><path d="M0 9C-9 2-11-2-11-5.500-11-9-8.500-11-5.800-11-3.300-11-1-9.500 0-7 1-9.500 3.300-11 5.800-11 8.500-11 11-9 11-5.500 11-2 9 2 0 9Z"/></svg></p>
       <button class="otra" id="otra" data-texto="otraVez"></button>
       <svg id="jardin" aria-hidden="true"></svg>
@@ -260,7 +264,7 @@ svg{display:block;overflow:visible}
    1 · TEXTOS — todo lo que se lee en la página se cambia aquí
    ═══════════════════════════════════════════════════════════ */
 const TEXTOS = {
-  saludo:        'Feliz\u00A0cumpleaños, Sara',
+  saludo:        '¡Feliz\u00A0cumpleaños, Sara!',
   antesDelJuego: 'Te he preparado una cosita, pero antes tienes que pasarte un juego.',
   botonEmpezar:  'Empezar',
 
@@ -291,6 +295,7 @@ const TEXTOS = {
   deCorazon:     'Me encanta verte reír',
   deCorazon2:    'y todo de ti.',
   despedida:     'Esto lo he hecho de corazón, y con muchas ganas de que te guste.',
+  felicidades:   '¡Feliz\u00A0cumpleaños, Sara!',
   firma:         'Con cariño, Mateo',
   otraVez:       'Jugar otra vez',
 };
@@ -433,6 +438,15 @@ function mano(piel, sombra, borde, manga, manga2) {
   <path d="M4 166C24 160 46 160 66 165L68 220H2Z" fill="${manga}"/><path d="M3 163C24 156 47 156 67 162V173C47 167 24 167 3 174Z" fill="${manga2}"/>`;
 }
 
+/* — Farolillo de papel: cuerpo cónico, luz dentro y halo cálido — */
+const FAROL = `<circle r="1" fill="url(#g-halo)" transform="scale(25)"/>
+<path d="M-8.500-15C-10-8-10.200 2-8 10 -7.600 13-7 15-6.800 15.500L6.800 15.500C7 15 7.600 13 8 10 10.200 2 10-8 8.500-15 4-17-4-17-8.500-15Z" fill="url(#g-farol)"/>
+<path d="M1-16.300C4.500-16.200 7-15.700 8.500-15 10-8 10.200 2 8 10 7.600 13 7 15 6.800 15.500L1 15.500Z" fill="#E78F35" opacity=".3"/>
+<ellipse cy="0" rx="3.200" ry="5" fill="#FFF8E2" opacity=".55"/>
+<path d="M-7.400-7C-4.400-9-1.400-5 1.600-7 4.400-8.800 6.200-5.400 7.800-7M-7.600 4C-4.600 2-1.600 6 1.400 4 4.200 2.200 6 5.600 7.800 4" fill="none" stroke="#D98E35" stroke-width=".8" stroke-linecap="round" opacity=".7"/>
+<ellipse cy="-15" rx="8.500" ry="2.300" fill="#FDF0C8"/><ellipse cy="-15" rx="8.500" ry="2.300" fill="none" stroke="#D98E35" stroke-width=".5"/>
+<ellipse cy="15.400" rx="6.800" ry="1.900" fill="#FFF3D0"/><path d="M-6.800 15.500C-4 16.800 4 16.800 6.800 15.500" fill="none" stroke="#C87A28" stroke-width=".6"/>`;
+
 /* — Gata blanca y negra, sentada — */
 const gata = (ojos = '#8FCB6B', mancha = 0) => `<path d="M17-6C36 0 45-12 38-27" fill="none" stroke="#2A2438" stroke-width="8" stroke-linecap="round"/>
 <path d="M-20 0C-28-20-20-44-11-54H11C20-44 28-20 20 0 14 3-14 3-20 0Z" fill="#2A2438"/><path d="M-19-12C-16-24-13-30-9-36M19-12C16-24 13-30 9-36" stroke="#4A4260" stroke-width="1.300" fill="none" stroke-linecap="round"/>
@@ -491,8 +505,10 @@ function regalo() {
   const sim = (id, s) => `<g id="${id}">${s}</g>`;
   const defs = piezas => { $('#piezas').innerHTML = `<defs>${piezas}</defs>`; };
   const base = g('g-pelo',1,'#FADF95','#EFC25F','#D79E35') + g('g-lirio',1,'#FFFFFF','#FFFDF8','#F1EADB') + g('g-cielo',1,'#DCCCF3','#EADFF8','#FDF3E4') +
+    `<radialGradient id="g-halo"><stop offset="0" stop-color="#FFE09A" stop-opacity=".9"/><stop offset="40%" stop-color="#F3AE56" stop-opacity=".38"/><stop offset="100%" stop-color="#E88A33" stop-opacity="0"/></radialGradient>` +
+    g('g-farol',1,'#FDEFC0','#F8C965','#EE9B3E') +
     `<radialGradient id="g-disco"><stop offset="0" stop-color="#F9DD93"/><stop offset="1" stop-color="#E7B64C"/></radialGradient><clipPath id="c-arco"><path d="${ARCO}"/></clipPath>` +
-    sim('mechon',MECHON) + sim('lirio',LIRIO) + sim('capullo',CAPULLO) + sim('hoja',HOJA) + sim('lavanda',LAVANDA) +
+    sim('mechon',MECHON) + sim('lirio',LIRIO) + sim('capullo',CAPULLO) + sim('hoja',HOJA) + sim('lavanda',LAVANDA) + sim('farol',FAROL) +
     sim('flor-a',florMorada('#A685D6','#8A68BE','#5F3F95')) + sim('flor-b',florMorada('#8360B8','#6A479F','#C9B3E8')) + sim('flor-c',florMorada('#CDB8EC','#B394DE','#7A57B0')) + sim('flor-d',florMorada('#FFFBF4','#E6D9F4','#A685D6')) +
     sim('nigiri-a',nigiri('#F8A77B','#EF8658','#FFE3D2')) + sim('nigiri-b',nigiri('#FADB7B','#EDBD4C','#FBE7A8',1)) + sim('nigiri-c',nigiri('#E97C88','#D35B6E','#F6B4B9')) + sim('maki-a',maki('#F49068','#A9C878')) + sim('maki-b',maki('#A9C878','#F6CF63'));
   defs(base + sim('rayos', rayosSol()) + sim('centro-sol', centroSol()));
@@ -540,6 +556,8 @@ function pintarProgreso() {
   $('#progreso').innerHTML = `<clipPath id="c-prog"><rect class="recorte" x="-4" y="-4" width="0" height="42"/></clipPath><path d="${[...Array(69)].map((_,i) => (i?'L':'M')+f(i*5)+' '+f(punto(i*5).y)).join('')}" fill="none" stroke="#B394DE" stroke-width="2" stroke-dasharray=".1 6" stroke-linecap="round"/>
     <g clip-path="url(#c-prog)">${trenza(punto, 338, 17)}</g>${PAREJAS.map((_,i) => { const x = (i+1)*340/8 - 14; return `<g transform="translate(${x} ${f(punto(x).y)}) scale(.56)"><g class="brote">${usa(['flor-a','flor-d','flor-b','flor-c'][i%4])}</g></g>`; }).join('')}`;
 }
+/* Farolillos del cielo final: x e y en tanto por uno, tamaño, opacidad y segundos que tarda en mecerse */
+const FAROLES = [[.08,.05,.52,1,9],[.175,.27,.3,.68,11],[.06,.52,.4,.86,10],[.2,.75,.26,.58,12],[.92,.1,.54,1,10],[.845,.33,.32,.7,13],[.94,.6,.38,.82,9],[.8,.8,.27,.6,11],[.56,.93,.16,.42,13]];
 function pintarFinal() {
   const w = $('#final').clientWidth || innerWidth;
   $('.ramo.izq').innerHTML = en(58,64,.62,-64,usa('hoja')) + en(64,62,.62,18,usa('hoja')) + en(50,88,.62,-150,usa('hoja')) + en(60,74,.78,-8,usa('lirio'),florece(0)) + en(98,48,.62,20,usa('flor-a'),florece(1)) + en(36,112,.68,0,usa('flor-b'),florece(2)) + en(74,108,.4,0,usa('flor-c'),florece(3));
@@ -553,9 +571,11 @@ function pintarFinal() {
   for (let i = 0; i <= n; i++) { const x = i*w/n, y = 118 + 14*Math.sin(i*1.700); fl += en(x, y+52, .62+.16*Math.sin(i*2.300), 10*Math.sin(i*3.100), usa('lavanda')); }
   for (let i = 0; i <= n; i++) { const x = (i+.5)*w/n, y = 146 + 12*Math.sin(i*2.100); fl += en(x, y, .5+.14*Math.sin(i*1.300), i*47, usa(['flor-a','flor-b','flor-c','flor-d'][(i*3)%4])); }
   P.innerHTML = `<path d="M0 118C${w*.25} 84 ${w*.5} 122 ${w*.74} 100S${w*.95} 96 ${w} 104V190H0Z" fill="#A98ACF"/>${fl}<path d="M0 168C${w*.2} 150 ${w*.4} 172 ${w*.62} 160S${w*.9} 154 ${w} 164V191H0Z" fill="#4A3179"/>`;
-  const C = $('.cielo'), H = 520; let es = '';
+  const alto = $('.cielo').offsetHeight || 700, H = Math.max(440, alto - 110); let es = '';
   for (let i = 0; i < 36; i++) es += chispa((i%2 ? .02 + (i*.754%1)*.13 : .98 - (i*.569%1)*.13)*w, 20 + i/36*H, 1.600 + (i*7%5)*.7, i%3 ? '#CDB8EC' : '#F7DC97');
-  $('.estrellas').setAttribute('viewBox', `0 0 ${w} ${C.offsetHeight||700}`); $('.estrellas').innerHTML = es;
+  const kf = w < 520 ? 2.9 : 3.6;                // los farolillos van por los lados, lejos del texto
+  es += FAROLES.map(([x, y, t, o, d], i) => `<g class="farol" opacity="${o}" style="--d:${d}s;--r:-${f(i*1.7)}s">${en(w*x, 44 + y*H, t*kf, 0, usa('farol'))}</g>`).join('');
+  $('.estrellas').setAttribute('viewBox', `0 0 ${w} ${alto}`); $('.estrellas').innerHTML = es;
   const J = $('#jardin'), jh = 190, k = Math.min(w*.62, 330)/200; J.setAttribute('viewBox', `0 0 ${w} ${jh}`); J.style.cssText = `width:${w}px;margin-left:-28px`;
   const m = w > 640 ? '' : en(w*.5-34,jh+14,1.150,-10,usa('lavanda')) + en(w*.5,jh+16,1.250,2,usa('lavanda')) + en(w*.5+34,jh+14,1.100,12,usa('lavanda')) + en(w*.5-14,jh-8,1,10,usa('flor-c')) + en(w*.5+26,jh+2,.9,40,usa('flor-d'));
   J.innerHTML = `${m}<g transform="translate(-6 ${jh+12}) scale(${k*.86})">${ramoLirios()}</g><g transform="translate(${w+6} ${jh+12}) scale(${-k*.86} ${k*.86})">${ramoLirios()}</g>`;
